@@ -1,0 +1,14 @@
+[package]
+name = "safia"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A tiny crate that serves a dad joke and a proverb."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/captainsafia/safia.py"
+keywords = ["dad-joke", "proverb", "wisdom", "fun"]
+
+[lib]
+name = "safia"
+path = "src/lib.rs"
