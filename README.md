@@ -1,40 +1,42 @@
 # safia
 
-A tiny Python package that exposes two functions:
+A tiny Rust crate that exposes two functions:
 
-- `joke()` — returns a dad joke as a string.
-- `wisdom()` — returns a proverb as a string.
+- `joke()` - returns a dad joke as a string slice.
+- `wisdom()` - returns a proverb as a string slice.
 
 ## Installation
 
 ```bash
-pip install safia
+cargo add safia
 ```
 
 ## Usage
 
-```python
-import safia
-
-print(safia.joke())
-print(safia.wisdom())
+```rust
+fn main() {
+    println!("{}", safia::joke());
+    println!("{}", safia::wisdom());
+}
 ```
 
-## Publishing to PyPI (Trusted Publishing)
+## Publishing to crates.io (Trusted Publishing)
 
-This repository includes `.github/workflows/publish.yml`, which publishes to PyPI using trusted publishing (OIDC) and does not require a PyPI API token.
+This repository includes `.github/workflows/publish.yml`, which publishes to crates.io using trusted publishing (OIDC) and does not require a long-lived crates.io API token in GitHub secrets.
 
-### One-time PyPI setup
+### One-time crates.io setup
 
-In the PyPI project settings for `safia`, configure a trusted publisher with:
+In the crates.io crate settings for `safia`, configure a trusted publisher with:
 
-- Owner: your GitHub owner/org
-- Repository: this repository name
+- Owner: `captainsafia`
+- Repository: `safia.py`
 - Workflow: `publish.yml`
-- Environment (optional but recommended): `pypi`
+- Environment (optional but recommended): `crates-io`
+
+> Note: the first ever publish of a new crate still requires a manual API token. After the crate exists and trusted publishing is configured, subsequent publishes can use OIDC only.
 
 ### Release flow
 
-1. Bump the version in `pyproject.toml`.
-2. Create a GitHub Release.
-3. The workflow builds and publishes the package to PyPI.
+1. Bump the version in `Cargo.toml`.
+2. Create and push a git tag like `v0.1.1`.
+3. The workflow verifies and publishes the crate to crates.io.
